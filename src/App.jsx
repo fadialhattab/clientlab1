@@ -6,7 +6,7 @@ function App() {
   const [editingId, setEditingId] = useState(null);
   const fetchStudents = async () => {
     try {
-      const res = await axios.get("https://myproject1server.vercel.app/user/students");
+      const res = await axios.get("https://myproject1-zt5r.onrender.com/user/students");
       setStudents(res.data);
     } catch (err) {
       console.error(err);
@@ -27,12 +27,12 @@ function App() {
   const handleSubmit = async () => {
     try {
       if (editingId) {
-        const res = await axios.put(`https://myproject1server.vercel.app/user/students/${editingId}`, form);
+        const res = await axios.put(`https://myproject1-zt5r.onrender.com/user/students/${editingId}`, form);
         setStudents(students.map((s) => (s._id === editingId ? res.data : s)));
         setEditingId(null);
         
       } else {
-        const res = await axios.post("https://myproject1server.vercel.app/user/students", form);
+        const res = await axios.post("https://myproject1-zt5r.onrender.com/user/students", form);
         setStudents([...students, res.data]);
       }
       setForm({ name: "", email: "" }); // reset form
@@ -48,7 +48,7 @@ function App() {
   // Delete student
   const deleteStudent = async (id) => {
     try {
-      await axios.delete(`https://myproject1server.vercel.app/user/students/${id}`);
+      await axios.delete(`https://myproject1-zt5r.onrender.com/user/students/${id}`);
       fetchStudents()
     } catch (err) {
       console.error(err);
